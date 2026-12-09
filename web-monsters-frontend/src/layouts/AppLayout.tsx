@@ -10,14 +10,16 @@ interface AppLayoutProps {
 
 const AppLayout = ({ children }: AppLayoutProps) => {
   return (
-    <main className="flex h-screen w-full">
+    <div className="flex h-dvh w-full overflow-hidden">
       <AppSidebar />
-      <section className="flex flex-col h-full w-full relative overflow-y-auto">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppToolbar />
-        <main>{children}</main>
-        <AppDockActionBar />
+        <main className="min-h-0 flex-1 overflow-y-auto bg-background px-4 pt-6 pb-24 text-foreground md:px-8 md:pb-8">
+          {children}
+        </main>
       </section>
-    </main>
+      <AppDockActionBar />
+    </div>
   );
 };
 
