@@ -37,7 +37,7 @@ function CampHome() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">Ready for a match.</p>
             <Link
-              href="/app/arena"
+              href="/app/arena/fight"
               className={cn(buttonVariants({ size: 'lg' }), 'w-full sm:w-auto')}
             >
               <Swords />
