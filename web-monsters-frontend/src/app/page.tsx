@@ -1,4 +1,9 @@
+import { ArrowRightIcon, FireExtinguisher, UtensilsIcon } from 'lucide-react';
+import Link from 'next/link';
+import React from 'react';
+
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import {
   Card,
   CardAction,
@@ -8,9 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRightIcon, UtensilsIcon } from 'lucide-react';
-import Link from 'next/link';
-import React from 'react';
 
 const paletteGroups = [
   {
@@ -435,7 +437,21 @@ export default function Home() {
           </Card>
         </div>
       </div>
-      <h2>Badges</h2>
+      <div>
+        <h2 className="mb-2">Badges</h2>
+        <div className="flex gap-2">
+          <Badge className="bg-tertiary border-tertiary-lip text-tertiary-foreground font-mono">
+            <FireExtinguisher className="size-4" /> 12
+          </Badge>
+          <Badge>Badge</Badge>
+          <Badge variant="light">Badge</Badge>
+          <Badge variant="secondary">Badge</Badge>
+          <Badge variant="destructive">Badge</Badge>
+          <Badge variant="outline">Badge</Badge>
+          <Badge variant="ghost">Badge</Badge>
+          <Badge variant="link">Badge</Badge>
+        </div>
+      </div>
       <h2>Modals</h2>
       <h2>Popovers</h2>
       <h2>Toasts or notifications</h2>
