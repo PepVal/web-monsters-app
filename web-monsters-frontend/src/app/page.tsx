@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import ModalsDemo from '@/components/demo/ModalsDemo';
 
 const paletteGroups = [
   {
@@ -354,7 +355,7 @@ export default function Home() {
           <p className="text-xs">With Icon</p>
           <p className="text-xs">Icon</p>
           {typeButtons.map((type, i) => (
-            <React.Fragment key={type.variant}>
+            <React.Fragment key={type.variant + '-' + i}>
               <p className="text-sm font-medium">
                 {type.variant ?? 'primary/default'}
               </p>
@@ -452,9 +453,27 @@ export default function Home() {
           <Badge variant="link">Badge</Badge>
         </div>
       </div>
-      <h2>Modals</h2>
-      <h2>Popovers</h2>
-      <h2>Toasts or notifications</h2>
+      <ModalsDemo />
+      <div>
+        <h2 className="mb-2">Popovers</h2>
+        <div className="grid grid-cols-3 gap-2">
+          <Button>Base</Button>
+          <Button>Align left</Button>
+          <Button>Align center</Button>
+          <Button>Align end</Button>
+        </div>
+      </div>
+      <div>
+        <h2 className="mb-2">Toasts or notifications</h2>
+        <div className="grid grid-cols-3 gap-2">
+          <Button>Default</Button>
+          <Button>Success</Button>
+          <Button>Info</Button>
+          <Button>Warning</Button>
+          <Button>Error</Button>
+          <Button>Promise</Button>
+        </div>
+      </div>
     </main>
   );
 }
