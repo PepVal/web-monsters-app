@@ -1,5 +1,14 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRightIcon } from 'lucide-react';
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ArrowRightIcon, UtensilsIcon } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
@@ -350,7 +359,7 @@ export default function Home() {
               {type.styles.map((style, j) => (
                 <Button
                   key={style.key + '-' + i + '-' + j}
-                  variant={type.variant as any}
+                  variant={type.variant}
                   disabled={style.disabled}
                 >
                   {style?.label}
@@ -361,7 +370,71 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <h2>Cards</h2>
+      <div>
+        <h2 className="mb-2">Cards</h2>
+        <div className="grid grid-cols-3 gap-2">
+          <p className="text-xs">Elevated</p>
+          <p className="text-xs">Action</p>
+          <p className="text-xs">Interactive</p>
+          <Card className="w-full max-w-sm">
+            <CardHeader>
+              <CardTitle>Card Title</CardTitle>
+              <CardDescription>
+                Enter your email below to login to your account
+              </CardDescription>
+              <CardAction>
+                <Button variant="link">Sign Up</Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              <p>something content here</p>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugiat
+                ipsum aut impedit iste accusantium!
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="w-full max-w-sm">
+            <CardHeader>
+              <CardTitle>Card Title</CardTitle>
+              <CardDescription>
+                Enter your email below to login to your account
+              </CardDescription>
+              <CardAction>
+                <Button variant="link">Sign Up</Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              <p>something content here</p>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugiat
+                ipsum aut impedit iste accusantium!
+              </p>
+            </CardContent>
+            <CardFooter className="flex justify-end">
+              <Button>Login</Button>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardContent className="flex-row items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="size-8 rounded-full bg-primary-lip text-white flex items-center justify-center">
+                  <UtensilsIcon className="size-4" />
+                </div>
+                <div>
+                  <p className="text-sm font-medium">Feed Bicho</p>
+                  <p className="text-xs text-muted-foreground">
+                    Breakfast • +25 XP
+                  </p>
+                </div>
+              </div>
+              <Button variant="ghost" className="text-secondary">
+                Up next
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
       <h2>Badges</h2>
       <h2>Modals</h2>
       <h2>Popovers</h2>
