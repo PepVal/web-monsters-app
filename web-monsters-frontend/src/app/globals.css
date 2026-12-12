@@ -122,7 +122,8 @@
   --chart-4: oklch(0.52 0.105 223.128);
   --chart-5: oklch(0.45 0.085 224.283);
   --radius: 0.625rem;
-  --sidebar: #f5eeff;
+  /* sidebar */
+  --sidebar: #ffffff;
   --sidebar-foreground: #32294f;
   --sidebar-primary: #4a3fe2;
   --sidebar-primary-foreground: #f4f1ff;
@@ -130,6 +131,7 @@
   --sidebar-accent-foreground: #32294f;
   --sidebar-border: #b2a6d5;
   --sidebar-ring: #4a3fe2;
+  /* container */
   --primary-container: #9895ff;
   --on-primary-container: #14007e;
   --secondary-container: #abd6ff;
