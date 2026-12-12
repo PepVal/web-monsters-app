@@ -13,7 +13,6 @@
     "@hookform/resolvers": "^7.0.12",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@tabler/icons-react": "^3.55.0",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
