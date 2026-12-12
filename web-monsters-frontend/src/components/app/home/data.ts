@@ -11,13 +11,15 @@ export type CompanionStat = {
   label: string;
   value: number;
   icon: LucideIcon;
+  color: string;
+  indicatorColor: string;
 };
 
 export const companionStats: CompanionStat[] = [
-  { label: 'Vitality', value: 78, icon: Heart },
-  { label: 'Energy', value: 52, icon: Zap },
-  { label: 'Mood', value: 86, icon: Smile },
-  { label: 'Bond', value: 64, icon: Sparkles },
+  { label: 'Vitality', value: 78, icon: Heart, color: 'text-[#DB365A]', indicatorColor: 'bg-[#DB365A]' },
+  { label: 'Energy', value: 52, icon: Zap, color: 'text-[#EE9800]', indicatorColor: 'bg-[#EE9800]' },
+  { label: 'Mood', value: 86, icon: Smile, color: 'text-[#4A3FE2]', indicatorColor: 'bg-[#4A3FE2]' },
+  { label: 'Bond', value: 64, icon: Sparkles, color: 'text-[#006093]', indicatorColor: 'bg-[#006093]' },
 ];
 
 export type Quest = {

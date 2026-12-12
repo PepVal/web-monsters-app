@@ -15,7 +15,9 @@ const AppLayout = ({ children }: AppLayoutProps) => {
       <section className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppToolbar />
         <main className="min-h-0 flex-1 overflow-y-auto bg-background px-4 pt-6 pb-24 text-foreground md:px-8 md:pb-8">
-          {children}
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
+            {children}
+          </div>
         </main>
       </section>
       <AppDockActionBar />

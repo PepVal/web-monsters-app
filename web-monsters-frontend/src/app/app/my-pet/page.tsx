@@ -1,6 +1,6 @@
-import { CompanionMark } from '@/components/companion/CompanionMark';
-import { companion, companionStats } from '@/components/companion/data';
-import { StatList } from '@/components/companion/StatList';
+import { CompanionMark } from '@/components/app/home/CompanionMark';
+import { companion, companionStats } from '@/components/app/home/data';
+import StatList from '@/components/app/home/StatList';
 import { Panel, Screen, ScreenHeader } from '@/components/common/Panel';
 
 const care = [
@@ -45,7 +45,10 @@ export default function MyPetScreen() {
           <h3 className="text-sm font-semibold">Care</h3>
           <ul className="mt-3 divide-y text-sm">
             {care.map((item) => (
-              <li key={item.label} className="flex items-center justify-between gap-3 py-3">
+              <li
+                key={item.label}
+                className="flex items-center justify-between gap-3 py-3"
+              >
                 <span className="font-medium">{item.label}</span>
                 <span className="text-muted-foreground">{item.detail}</span>
               </li>

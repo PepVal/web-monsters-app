@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
 
-import { companion } from '../companion/data';
+import { companion } from '../app/home/data';
 
 const preferences = [
   {

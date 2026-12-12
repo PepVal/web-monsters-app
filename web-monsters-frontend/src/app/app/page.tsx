@@ -1,5 +1,5 @@
-import CampHome from '@/components/home/CampHome';
+import HomeScreen from '@/components/app/home/HomeScreen';
 
-export default function HomeScreen() {
-  return <CampHome />;
+export default function ServerHomeScreen() {
+  return <HomeScreen />;
 }

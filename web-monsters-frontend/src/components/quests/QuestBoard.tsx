@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
 
-import { quests, type Quest } from '../companion/data';
+import { quests, type Quest } from '../app/home/data';
 
 const groups = ['Today', 'Later'] as const;
 

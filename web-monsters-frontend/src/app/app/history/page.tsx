@@ -1,6 +1,6 @@
 import { Clock } from 'lucide-react';
 
-import { logEntries } from '@/components/companion/data';
+import { logEntries } from '@/components/app/home/data';
 import { Panel, Screen, ScreenHeader } from '@/components/common/Panel';
 
 export default function HistoryScreen() {

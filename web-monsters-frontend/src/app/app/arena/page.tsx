@@ -1,5 +1,5 @@
 import { SparCard } from '@/components/arena/SparCard';
-import { arenaRecord, logEntries } from '@/components/companion/data';
+import { arenaRecord, logEntries } from '@/components/app/home/data';
 import { Panel, Screen, ScreenHeader } from '@/components/common/Panel';
 
 const arenaLog = logEntries.filter((entry) => entry.detail === 'Arena');

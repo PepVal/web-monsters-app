@@ -4,7 +4,7 @@ import { Swords } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import { arenaRecord, companion } from '../companion/data';
+import { arenaRecord, companion } from '../app/home/data';
 
 export function SparCard() {
   return (
