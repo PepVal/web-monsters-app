@@ -80,7 +80,10 @@ export function isNavActive(pathname: string, href: string, exact = false) {
 }
 
 export function screenTitle(pathname: string) {
-  if (pathname === '/app/arena/fight' || pathname.startsWith('/app/arena/fight/')) {
+  if (
+    pathname === '/app/arena/fight' ||
+    pathname.startsWith('/app/arena/fight/')
+  ) {
     return 'Fight';
   }
 

@@ -1,7 +1,7 @@
 'use client';
 import { destinationNav, settingsNav } from './app-nav';
 import { AppLogo, PlayerPortrait } from './HudMarks';
-import { NavItem } from './NavSlot';
+import { NavItem } from './NavItem';
 
 const AppSidebar = () => {
   return (
