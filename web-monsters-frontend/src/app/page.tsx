@@ -124,35 +124,31 @@ const typeGroups = [
         name: 'display-lg',
         sample: 'Hello, explorer',
         meta: '36 / 700 / 44 · -0.5',
-        className:
-          'font-heading text-[36px] leading-[44px] font-bold tracking-[-0.5px]',
+        className: 'text-display-lg',
       },
       {
         name: 'display-lg-mobile',
         sample: 'Hello, explorer',
         meta: '28 / 700 / 34 · -0.25',
-        className:
-          'font-heading text-[28px] leading-[34px] font-bold tracking-[-0.25px]',
+        className: 'text-display-lg-mobile',
       },
       {
         name: 'headline-lg',
         sample: "Today's quests",
         meta: '24 / 700 / 30 · -0.25',
-        className:
-          'font-heading text-[24px] leading-[30px] font-bold tracking-[-0.25px]',
+        className: 'text-headline-lg',
       },
       {
         name: 'headline-md',
         sample: 'Companion',
         meta: '20 / 700 / 26 · -0.1',
-        className:
-          'font-heading text-[20px] leading-[26px] font-bold tracking-[-0.1px]',
+        className: 'text-headline-md',
       },
       {
         name: 'title-md',
         sample: 'Morning training',
         meta: '16 / 600 / 22',
-        className: 'font-heading text-[16px] leading-[22px] font-semibold',
+        className: 'text-title-md',
       },
     ],
   },
@@ -163,41 +159,37 @@ const typeGroups = [
         name: 'body-lg',
         sample: 'Bicho is at camp. Day 12 of the streak.',
         meta: '16 / 500 / 24',
-        className: 'font-sans text-[16px] leading-[24px] font-medium',
+        className: 'text-body-lg',
       },
       {
         name: 'body-md',
         sample: 'Ready for a match.',
         meta: '14 / 500 / 20',
-        className: 'font-sans text-[14px] leading-[20px] font-medium',
+        className: 'text-body-md',
       },
       {
         name: 'body-sm',
         sample: '20 minutes',
         meta: '12 / 500 / 16 · 0.1',
-        className:
-          'font-sans text-[12px] leading-[16px] font-medium tracking-[0.1px]',
+        className: 'text-body-sm',
       },
       {
         name: 'label-lg',
         sample: 'Fight',
         meta: '15 / 700 / 20 · 0.1',
-        className:
-          'font-sans text-[15px] leading-[20px] font-bold tracking-[0.1px]',
+        className: 'text-label-lg',
       },
       {
         name: 'label-md',
         sample: 'View pet',
         meta: '13 / 600 / 18 · 0.1',
-        className:
-          'font-sans text-[13px] leading-[18px] font-semibold tracking-[0.1px]',
+        className: 'text-label-md',
       },
       {
         name: 'label-sm',
         sample: 'Lv. 7',
         meta: '11 / 600 / 14 · 0.25',
-        className:
-          'font-sans text-[11px] leading-[14px] font-semibold tracking-[0.25px]',
+        className: 'text-label-sm',
       },
     ],
   },
@@ -208,15 +200,13 @@ const typeGroups = [
         name: 'mono-md',
         sample: '1,420 / 2,000 XP',
         meta: '14 / 700 / 18',
-        className:
-          'font-mono text-[14px] leading-[18px] font-bold tabular-nums',
+        className: 'text-mono-md',
       },
       {
         name: 'mono-sm',
         sample: '78 / 100',
         meta: '12 / 600 / 16',
-        className:
-          'font-mono text-[12px] leading-[16px] font-semibold tabular-nums',
+        className: 'text-mono-sm',
       },
     ],
   },

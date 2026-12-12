@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from 'cn';
+import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center cursor-pointer justify-center rounded-xl border-[2px] border-b-[4px] bg-clip-padding text-sm font-bold whitespace-nowrap transition-[border-bottom-width,translate,background-color,color,border-color,opacity] duration-[120ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 enabled:active:not-aria-[haspopup]:translate-y-0.5 enabled:active:not-aria-[haspopup]:border-b-[2px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:transition-none disabled:opacity-60 disabled:border-b-[2px] disabled:bg-disabled disabled:text-disabled-foreground disabled:border-disabled-lip aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
