@@ -74,6 +74,11 @@
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-disabled-lip: var(--disabled-lip);
+  /* states */
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-lip: var(--warning-lip);
+  /* dimensions */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -158,6 +163,10 @@
   --disabled: #e8deff;
   --disabled-foreground: #5f557f;
   --disabled-lip: #b2a6d5;
+  /* states */
+  --warning: #f8a010;
+  --warning-foreground: #4a2c00;
+  --warning-lip: #653e00;
 }
 
 .dark {

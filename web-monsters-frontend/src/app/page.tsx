@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/card';
 import ModalsDemo from '@/components/demo/ModalsDemo';
 import PopoversDemo from '@/components/demo/PopoversDemo';
+import ToastsDemo from '@/components/demo/ToastsDemo';
 
 const paletteGroups = [
   {
@@ -456,17 +457,7 @@ export default function Home() {
       </div>
       <ModalsDemo />
       <PopoversDemo />
-      <div>
-        <h2 className="mb-2">Toasts or notifications</h2>
-        <div className="grid grid-cols-3 gap-2">
-          <Button>Default</Button>
-          <Button>Success</Button>
-          <Button>Info</Button>
-          <Button>Warning</Button>
-          <Button>Error</Button>
-          <Button>Promise</Button>
-        </div>
-      </div>
+      <ToastsDemo />
     </main>
   );
 }
