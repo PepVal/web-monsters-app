@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import ModalsDemo from '@/components/demo/ModalsDemo';
+import PopoversDemo from '@/components/demo/PopoversDemo';
 
 const paletteGroups = [
   {
@@ -454,15 +455,7 @@ export default function Home() {
         </div>
       </div>
       <ModalsDemo />
-      <div>
-        <h2 className="mb-2">Popovers</h2>
-        <div className="grid grid-cols-3 gap-2">
-          <Button>Base</Button>
-          <Button>Align left</Button>
-          <Button>Align center</Button>
-          <Button>Align end</Button>
-        </div>
-      </div>
+      <PopoversDemo />
       <div>
         <h2 className="mb-2">Toasts or notifications</h2>
         <div className="grid grid-cols-3 gap-2">

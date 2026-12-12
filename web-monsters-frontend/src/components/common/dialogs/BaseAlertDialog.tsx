@@ -33,7 +33,7 @@ const BaseAlertDialog = ({
     <AlertDialog>
       <AlertDialogTrigger render={Trigger} />
       <AlertDialogContent
-        className={cn(isDestructive && 'border-destructive-lip')}
+        className={cn(isDestructive && 'border-destructive')}
       >
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
