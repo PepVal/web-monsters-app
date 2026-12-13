@@ -1,4 +1,4 @@
-import { Check, Clock, Flame, Gift, Swords } from 'lucide-react';
+import { Flame, Gift, Swords } from 'lucide-react';
 import Link from 'next/link';
 
 import { CompanionMark } from '@/components/app/home/CompanionMark';
@@ -21,7 +21,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
+import HistoryItem from './HistoryItem';
+import TaskItem from './tasks/TaskItem';
 
 const today = quests.filter((quest) => quest.group === 'Today');
 const recent = logEntries.slice(0, 3);
@@ -167,78 +168,52 @@ const HomeScreen = () => {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold">Today</h3>
-            <Link
-              href="/app/tasks"
-              className="text-xs font-medium text-primary hover:underline"
-            >
-              All tasks
-            </Link>
-          </div>
-          <ul className="mt-3 divide-y">
-            {today.map((item) => {
-              const done = item.done;
+        <Card>
+          <CardHeader>
+            <CardTitle>Today</CardTitle>
+            <CardAction>
+              <Link
+                href="/app/tasks"
+                className="text-secondary hover:underline"
+              >
+                All tasks
+              </Link>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col gap-2">
+              {today.map((item) => (
+                <TaskItem key={item.title} item={item} done={item.done} />
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
 
-              return (
-                <li key={item.title} className="flex items-center gap-3 py-3">
-                  <span
-                    className={cn(
-                      'flex size-8 shrink-0 items-center justify-center rounded-lg',
-                      done
-                        ? 'bg-primary/10 text-primary'
-                        : 'bg-muted text-muted-foreground',
-                    )}
-                  >
-                    {done ? (
-                      <Check className="size-4" />
-                    ) : (
-                      <Clock className="size-4" />
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{item.title}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {item.detail}
-                    </p>
-                  </div>
-                  <span className="text-xs text-muted-foreground">
-                    {done ? 'Done' : 'Up next'}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section className="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold">Recent</h3>
-            <Link
-              href="/app/history"
-              className="text-xs font-medium text-primary hover:underline"
-            >
-              History
-            </Link>
-          </div>
-          <ul className="mt-3 divide-y">
-            {recent.map((item) => (
-              <li key={item.title} className="flex items-center gap-3 py-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <Clock className="size-4" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium">{item.title}</p>
-                  <p className="text-xs text-muted-foreground">{item.detail}</p>
-                </div>
-                <span className="text-xs text-muted-foreground">
-                  {item.when}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent</CardTitle>
+            <CardAction>
+              <Link
+                href="/app/history"
+                className="text-secondary hover:underline"
+              >
+                View history
+              </Link>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col divide-y">
+              {recent.map((item, index) => (
+                <HistoryItem
+                  key={item.id}
+                  item={item}
+                  isFirst={index === 0}
+                  isLast={index === recent.length - 1}
+                />
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       </div>
     </>
   );

@@ -1,5 +1,14 @@
 import type { LucideIcon } from 'lucide-react';
-import { Heart, Smile, Sparkles, Zap } from 'lucide-react';
+import {
+  Hammer,
+  Heart,
+  Smile,
+  Sparkles,
+  Sword,
+  Trophy,
+  Utensils,
+  Zap,
+} from 'lucide-react';
 
 export const companion = {
   name: 'Bicho',
@@ -16,27 +25,53 @@ export type CompanionStat = {
 };
 
 export const companionStats: CompanionStat[] = [
-  { label: 'Vitality', value: 78, icon: Heart, color: 'text-[#DB365A]', indicatorColor: 'bg-[#DB365A]' },
-  { label: 'Energy', value: 52, icon: Zap, color: 'text-[#EE9800]', indicatorColor: 'bg-[#EE9800]' },
-  { label: 'Mood', value: 86, icon: Smile, color: 'text-[#4A3FE2]', indicatorColor: 'bg-[#4A3FE2]' },
-  { label: 'Bond', value: 64, icon: Sparkles, color: 'text-[#006093]', indicatorColor: 'bg-[#006093]' },
+  {
+    label: 'Vitality',
+    value: 78,
+    icon: Heart,
+    color: 'text-[#DB365A]',
+    indicatorColor: 'bg-[#DB365A]',
+  },
+  {
+    label: 'Energy',
+    value: 52,
+    icon: Zap,
+    color: 'text-[#EE9800]',
+    indicatorColor: 'bg-[#EE9800]',
+  },
+  {
+    label: 'Mood',
+    value: 86,
+    icon: Smile,
+    color: 'text-[#4A3FE2]',
+    indicatorColor: 'bg-[#4A3FE2]',
+  },
+  {
+    label: 'Bond',
+    value: 64,
+    icon: Sparkles,
+    color: 'text-[#006093]',
+    indicatorColor: 'bg-[#006093]',
+  },
 ];
 
-export type Quest = {
+export type TQuest = {
   id: string;
   title: string;
   detail: string;
   done: boolean;
   group: 'Today' | 'Later';
+  type: 'food' | 'fight';
 };
 
-export const quests: Quest[] = [
+export const quests: TQuest[] = [
   {
     id: 'train',
     title: 'Morning training',
     detail: '20 minutes',
     done: true,
     group: 'Today',
+    type: 'food',
   },
   {
     id: 'feed',
@@ -44,6 +79,7 @@ export const quests: Quest[] = [
     detail: 'Breakfast',
     done: false,
     group: 'Today',
+    type: 'food',
   },
   {
     id: 'spar',
@@ -51,6 +87,7 @@ export const quests: Quest[] = [
     detail: '1 match',
     done: false,
     group: 'Today',
+    type: 'fight',
   },
   {
     id: 'rest',
@@ -58,6 +95,7 @@ export const quests: Quest[] = [
     detail: 'Wind down',
     done: false,
     group: 'Later',
+    type: 'fight',
   },
   {
     id: 'review',
@@ -65,15 +103,54 @@ export const quests: Quest[] = [
     detail: 'Yesterday’s spar',
     done: false,
     group: 'Later',
+    type: 'food',
   },
 ];
 
-export const logEntries = [
-  { title: 'Won a spar', detail: 'Arena', when: '2h ago' },
-  { title: 'Finished morning training', detail: 'Camp', when: '5h ago' },
-  { title: 'Bond grew', detail: 'Companion', when: 'Yesterday' },
-  { title: 'Fed Bicho', detail: 'Camp', when: 'Yesterday' },
-  { title: 'Lost a close spar', detail: 'Arena', when: '2 days ago' },
+export type TLogEntry = {
+  id: string;
+  title: string;
+  detail: string;
+  when: string;
+  icon: LucideIcon;
+};
+
+export const logEntries: TLogEntry[] = [
+  {
+    id: '1',
+    title: 'Won a spar',
+    detail: 'Arena',
+    when: '2h ago',
+    icon: Trophy,
+  },
+  {
+    id: '2',
+    title: 'Finished morning training',
+    detail: 'Camp',
+    when: '5h ago',
+    icon: Hammer,
+  },
+  {
+    id: '3',
+    title: 'Bond grew',
+    detail: 'Companion',
+    when: 'Yesterday',
+    icon: Heart,
+  },
+  {
+    id: '4',
+    title: 'Fed Bicho',
+    detail: 'Camp',
+    when: 'Yesterday',
+    icon: Utensils,
+  },
+  {
+    id: '5',
+    title: 'Lost a close spar',
+    detail: 'Arena',
+    when: '2 days ago',
+    icon: Sword,
+  },
 ];
 
 export const weekActivity = [
