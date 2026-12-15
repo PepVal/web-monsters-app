@@ -10,18 +10,18 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: getLogLevels(process.env.NODE_ENV === 'production'),
   });
+  app.setGlobalPrefix('api');
   // middlewares
-  app.use(
-    helmet(
-      process.env.NODE_ENV !== 'production'
-        ? {
-            crossOriginResourcePolicy: {
-              policy: 'cross-origin',
-            },
-          }
-        : undefined,
-    ),
-  );
+  app.use(helmet()); // app.useSecurityHeaders();
+  // cors
+  app.enableCors({
+    origin: process.env.WHITE_LIST?.split(','),
+    credentials: true,
+  });
+  // csrf protection
+  app.enableCsrfProtection({
+    trustedOrigins: process.env.WHITE_LIST?.split(','),
+  });
   // app.use(cookieParser());
   // active validations to DTO
   app.useGlobalPipes(
@@ -33,11 +33,6 @@ async function bootstrap() {
   );
   // active custom serializer (serialize include nesting objects)
   app.useGlobalInterceptors(new TransformInterceptor());
-  // cors
-  app.enableCors({
-    origin: process.env.WHITE_LIST?.split(','),
-    credentials: true,
-  });
 
   await app.listen(process.env.PORT ?? 3000, () => {
     console.log('\n=== SERVER STATUS ===');
