@@ -4,6 +4,8 @@ import {
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { PetEvolution } from './PetEvolution.entity.js';
@@ -29,10 +31,13 @@ export class PetSpecies {
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz', nullable: true })
+  updatedAt: Date | null;
+
   // relations
   @OneToMany(() => PetEvolution, (evolution) => evolution.species)
-  evolutions: PetEvolution[];
+  evolutions: Relation<PetEvolution[]>;
 
   @OneToMany(() => UserPet, (userPet) => userPet.species)
-  userPets: UserPet[];
+  userPets: Relation<UserPet[]>;
 }

@@ -3,8 +3,8 @@ import {
   CreateDateColumn,
   Entity,
   OneToMany,
-  OneToOne,
   PrimaryGeneratedColumn,
+  type Relation,
   UpdateDateColumn,
 } from 'typeorm';
 
@@ -13,6 +13,7 @@ import { Activity } from '../../activities/entities/Activity.entity.js';
 import { ActivityCompletion } from '../../activities/entities/ActivityCompletion.entity.js';
 import { UserPet } from '../../pets/entities/UserPet.entity.js';
 import { QuestAssignment } from '../../quests/entities/QuestAssignment.entity.js';
+import { UserRole } from 'src/auth/entities/UserRole.entity.js';
 
 @Entity('users')
 export class User {
@@ -50,21 +51,24 @@ export class User {
   updatedAt: Date | null;
 
   // relations
-  @OneToOne(() => UserPet, (userPet) => userPet.user)
-  pet: UserPet | null;
+  @OneToMany(() => UserPet, (userPet) => userPet.user)
+  pets: Relation<UserPet[]>;
 
   @OneToMany(() => Activity, (activity) => activity.owner)
-  activities: Activity[];
+  activities: Relation<Activity[]>;
 
   @OneToMany(() => ActivityCompletion, (completion) => completion.user)
-  activityCompletions: ActivityCompletion[];
+  activityCompletions: Relation<ActivityCompletion[]>;
 
   @OneToMany(() => ActivityCompletion, (completion) => completion.reviewer)
-  reviewedActivityCompletions: ActivityCompletion[];
+  reviewedActivityCompletions: Relation<ActivityCompletion[]>;
 
   @OneToMany(() => QuestAssignment, (assignment) => assignment.user)
-  questAssignments: QuestAssignment[];
+  questAssignments: Relation<QuestAssignment[]>;
 
   @OneToMany(() => UserAchievement, (userAchievement) => userAchievement.user)
-  userAchievements: UserAchievement[];
+  userAchievements: Relation<UserAchievement[]>;
+
+  @OneToMany(() => UserRole, (userRole) => userRole.user)
+  userRoles: Relation<UserRole[]>;
 }

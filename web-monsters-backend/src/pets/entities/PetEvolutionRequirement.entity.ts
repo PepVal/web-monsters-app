@@ -44,5 +44,5 @@ export class PetEvolutionRequirement {
     nullable: true,
   })
   @JoinColumn({ name: 'attribute_id' })
-  attribute: Attribute | null;
+  attribute: Relation<Attribute> | null;
 }

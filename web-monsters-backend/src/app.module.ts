@@ -30,8 +30,8 @@ import { UsersModule } from './users/users.module.js';
         };
       },
     }),
-    AuthModule,
     UsersModule,
+    AuthModule,
     PetsModule,
     DatabaseModule,
     ActivitiesModule,

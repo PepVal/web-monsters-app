@@ -4,6 +4,8 @@ import {
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { ActivityAttributeReward } from '../../activities/entities/ActivityAttributeReward.entity.js';
@@ -35,22 +37,25 @@ export class Attribute {
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz', nullable: true })
+  updatedAt: Date | null;
+
   // relations
   @OneToMany(
     () => PetEvolutionRequirement,
     (requirement) => requirement.attribute,
   )
-  evolutionRequirements: PetEvolutionRequirement[];
+  evolutionRequirements: Relation<PetEvolutionRequirement[]>;
 
   @OneToMany(() => PetEvolutionStat, (stat) => stat.attribute)
-  evolutionStats: PetEvolutionStat[];
+  evolutionStats: Relation<PetEvolutionStat[]>;
 
   @OneToMany(() => PetStat, (stat) => stat.attribute)
-  petStats: PetStat[];
+  petStats: Relation<PetStat[]>;
 
   @OneToMany(() => ActivityAttributeReward, (reward) => reward.attribute)
-  activityRewards: ActivityAttributeReward[];
+  activityRewards: Relation<ActivityAttributeReward[]>;
 
   @OneToMany(() => ProgressionEventStat, (stat) => stat.attribute)
-  progressionEventStats: ProgressionEventStat[];
+  progressionEventStats: Relation<ProgressionEventStat[]>;
 }

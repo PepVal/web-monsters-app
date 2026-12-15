@@ -1,6 +1,7 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 
 import { AppModule } from './app.module.js';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor.js';
@@ -22,7 +23,7 @@ async function bootstrap() {
   app.enableCsrfProtection({
     trustedOrigins: process.env.WHITE_LIST?.split(','),
   });
-  // app.use(cookieParser());
+  app.use(cookieParser());
   // active validations to DTO
   app.useGlobalPipes(
     new ValidationPipe({

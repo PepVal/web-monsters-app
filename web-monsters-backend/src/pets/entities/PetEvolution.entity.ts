@@ -5,6 +5,7 @@ import {
   JoinColumn,
   ManyToOne,
   OneToMany,
+  UpdateDateColumn,
   type Relation,
   PrimaryGeneratedColumn,
   Unique,
@@ -36,6 +37,9 @@ export class PetEvolution {
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz', nullable: true })
+  updatedAt: Date | null;
+
   // relations
   @Column({ name: 'species_id', type: 'uuid' })
   speciesId: string;
@@ -50,11 +54,11 @@ export class PetEvolution {
     () => PetEvolutionRequirement,
     (requirement) => requirement.evolution,
   )
-  requirements: PetEvolutionRequirement[];
+  requirements: Relation<PetEvolutionRequirement[]>;
 
   @OneToMany(() => PetEvolutionStat, (stat) => stat.evolution)
-  stats: PetEvolutionStat[];
+  stats: Relation<PetEvolutionStat[]>;
 
   @OneToMany(() => UserPet, (userPet) => userPet.evolution)
-  userPets: UserPet[];
+  userPets: Relation<UserPet[]>;
 }

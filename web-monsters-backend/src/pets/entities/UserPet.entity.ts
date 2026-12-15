@@ -5,7 +5,6 @@ import {
   JoinColumn,
   ManyToOne,
   OneToMany,
-  OneToOne,
   PrimaryGeneratedColumn,
   type Relation,
   UpdateDateColumn,
@@ -45,7 +44,7 @@ export class UserPet {
   @Column({ name: 'user_id', type: 'int' })
   userId: number;
 
-  @OneToOne(() => User, (user) => user.pet, { nullable: false })
+  @ManyToOne(() => User, (user) => user.pets, { nullable: false })
   @JoinColumn({ name: 'user_id' })
   user: Relation<User>;
 
@@ -68,11 +67,11 @@ export class UserPet {
   evolution: Relation<PetEvolution>;
 
   @OneToMany(() => PetStat, (stat) => stat.pet)
-  stats: PetStat[];
+  stats: Relation<PetStat[]>;
 
   @OneToMany(() => ProgressionEvent, (event) => event.pet)
-  progressionEvents: ProgressionEvent[];
+  progressionEvents: Relation<ProgressionEvent[]>;
 
   @OneToMany(() => PetAbility, (petAbility) => petAbility.pet)
-  abilities: PetAbility[];
+  abilities: Relation<PetAbility[]>;
 }

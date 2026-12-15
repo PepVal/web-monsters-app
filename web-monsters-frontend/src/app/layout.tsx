@@ -1,3 +1,4 @@
+import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
 import { Archivo, Commissioner, Spline_Sans_Mono } from 'next/font/google';
 
@@ -41,8 +42,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       )}
     >
       <body>
-        {children}
-        <Toaster timeout={0} />
+        <ClerkProvider>
+          {children}
+          <Toaster timeout={0} />
+        </ClerkProvider>
       </body>
     </html>
   );
