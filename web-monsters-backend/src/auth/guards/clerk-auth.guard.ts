@@ -9,7 +9,7 @@ import { Reflector } from '@nestjs/core';
 
 import { ClerkClient } from '../providers/clerk-client.js';
 import { NOT_AUTH_KEY } from '../decorators/not-auth-required.decorator.js';
-import { UsersService } from 'src/users/services/users.service.js';
+import { UsersService } from '#/users/services/users.service.js';
 import { NOT_VALIDATE_OWN_USER_KEY } from '../decorators/not-valide-own-user.decorator.js';
 
 @Injectable()

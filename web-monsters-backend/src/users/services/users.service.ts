@@ -6,12 +6,12 @@ import { User } from '../entities/User.entity.js';
 import {
   PostgresError,
   ResponseClient,
-} from 'src/common/utils/ResponseClient.js';
+} from '#/common/utils/ResponseClient.js';
 import { UserBootstrapDto } from '../dtos/user.dto.js';
-import { ClerkClient } from 'src/auth/providers/clerk-client.js';
-import { Role } from 'src/auth/entities/Role.entity.js';
-import { AuthRolesEnum } from 'src/auth/constants/Roles.js';
-import { UserRole } from 'src/auth/entities/UserRole.entity.js';
+import { ClerkClient } from '#/auth/providers/clerk-client.js';
+import { Role } from '#/auth/entities/Role.entity.js';
+import { AuthRolesEnum } from '#/auth/constants/Roles.js';
+import { UserRole } from '#/auth/entities/UserRole.entity.js';
 
 @Injectable()
 export class UsersService {

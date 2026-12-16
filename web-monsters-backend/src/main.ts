@@ -11,7 +11,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: getLogLevels(process.env.NODE_ENV === 'production'),
   });
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('/api');
   // middlewares
   app.use(helmet()); // app.useSecurityHeaders();
   // cors

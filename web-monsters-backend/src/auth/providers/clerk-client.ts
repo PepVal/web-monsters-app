@@ -6,7 +6,7 @@ import {
 } from '@clerk/backend';
 import { type ConfigType } from '@nestjs/config';
 
-import config from 'src/config.js';
+import config from '#/config.js';
 
 @Injectable()
 export class ClerkClient {

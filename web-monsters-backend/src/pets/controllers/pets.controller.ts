@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, Post, Put } from '@nestjs/common';
 
-import { Auth } from 'src/auth/decorators/auth.decorator.js';
+import { Auth } from '#/auth/decorators/auth.decorator.js';
 import { PetsService } from '../services/pets.service.js';
 
 @Auth()
