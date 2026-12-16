@@ -10,7 +10,7 @@ import { Reflector } from '@nestjs/core';
 import { ClerkClient } from '../providers/clerk-client.js';
 import { NOT_AUTH_KEY } from '../decorators/not-auth-required.decorator.js';
 import { UsersService } from '#/users/services/users.service.js';
-import { NOT_VALIDATE_OWN_USER_KEY } from '../decorators/not-valide-own-user.decorator.js';
+import { ALLOW_MISSING_LOCAL_USER_KEY } from '../decorators/allow-missing-local-user.decorator.js';
 
 @Injectable()
 export class ClerkAuthGuard implements CanActivate {
@@ -25,8 +25,8 @@ export class ClerkAuthGuard implements CanActivate {
       NOT_AUTH_KEY,
       context.getHandler(),
     );
-    const haveNotValidateOwnUser: boolean = this.reflector.get(
-      NOT_VALIDATE_OWN_USER_KEY,
+    const allowMissingLocalUser: boolean = this.reflector.get(
+      ALLOW_MISSING_LOCAL_USER_KEY,
       context.getHandler(),
     );
     if (haveNotAuth) return true;
@@ -59,7 +59,7 @@ export class ClerkAuthGuard implements CanActivate {
       const ownUser = await this.usersService.findOwnUserByClerkId(
         clerkUser.sub,
       );
-      if (!ownUser && !haveNotValidateOwnUser) {
+      if (!ownUser && !allowMissingLocalUser) {
         throw new UnauthorizedException('User not exists');
       }
 

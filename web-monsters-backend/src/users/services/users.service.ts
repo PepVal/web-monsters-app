@@ -2,16 +2,16 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 
-import { User } from '../entities/User.entity.js';
+import { AuthRolesEnum } from '#/auth/constants/Roles.js';
+import { Role } from '#/auth/entities/Role.entity.js';
+import { UserRole } from '#/auth/entities/UserRole.entity.js';
+import { ClerkClient } from '#/auth/providers/clerk-client.js';
 import {
   PostgresError,
   ResponseClient,
 } from '#/common/utils/ResponseClient.js';
 import { UserBootstrapDto } from '../dtos/user.dto.js';
-import { ClerkClient } from '#/auth/providers/clerk-client.js';
-import { Role } from '#/auth/entities/Role.entity.js';
-import { AuthRolesEnum } from '#/auth/constants/Roles.js';
-import { UserRole } from '#/auth/entities/UserRole.entity.js';
+import { User } from '../entities/User.entity.js';
 
 @Injectable()
 export class UsersService {
@@ -44,7 +44,7 @@ export class UsersService {
           timezone: data.timezone,
           firstName: clerkUser.firstName ?? undefined,
           lastName: clerkUser.lastName ?? undefined,
-          email: clerkUser.emailAddresses[0].emailAddress,
+          email: clerkUser.emailAddresses[0]?.emailAddress ?? undefined,
           avatar: clerkUser.imageUrl ?? undefined,
           banned: clerkUser.banned ?? false,
         },
@@ -62,10 +62,7 @@ export class UsersService {
       }
       await transaction.manager.upsert(
         UserRole,
-        {
-          userId: savedUser.identifiers[0].id,
-          roleId: defaultRole.id,
-        },
+        { userId: savedUser.identifiers[0].id, roleId: defaultRole.id },
         {
           conflictPaths: ['userId', 'roleId'],
           skipUpdateIfNoValuesChanged: true,
@@ -73,8 +70,6 @@ export class UsersService {
       );
       // save default pet
       // ...
-      // complete onboarding
-      await this.clerkClient.completeOnboarding(clerkId);
       // commit transaction
       await transaction.commitTransaction();
     } catch (error) {
@@ -87,6 +82,8 @@ export class UsersService {
     } finally {
       await transaction.release();
     }
+    // complete onboarding
+    await this.clerkClient.completeOnboarding(clerkId);
     return ResponseClient.success('Successfully created user');
   }
 
