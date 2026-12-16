@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
 
-import { AuthRolesEnum } from '#/auth/constants/Roles.js';
-import { Auth } from '#/auth/decorators/auth.decorator.js';
-import { Roles } from '#/auth/decorators/roles.decorator.js';
-import { IClerkUserPayload } from '#/auth/models/clerk-user.interface.js';
+import { AuthRolesEnum } from '../../auth/constants/Roles.js';
+import { Auth } from '../../auth/decorators/auth.decorator.js';
+import { Roles } from '../../auth/decorators/roles.decorator.js';
+import { IClerkUserPayload } from '../../auth/models/clerk-user.interface.js';
 import { AllowMissingLocalUser } from '../../auth/decorators/allow-missing-local-user.decorator.js';
 import { UserBootstrapDto } from '../dtos/user.dto.js';
 import { UsersService } from '../services/users.service.js';

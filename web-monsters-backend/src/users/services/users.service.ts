@@ -2,14 +2,14 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 
-import { AuthRolesEnum } from '#/auth/constants/Roles.js';
-import { Role } from '#/auth/entities/Role.entity.js';
-import { UserRole } from '#/auth/entities/UserRole.entity.js';
-import { ClerkClient } from '#/auth/providers/clerk-client.js';
+import { AuthRolesEnum } from '../../auth/constants/Roles.js';
+import { Role } from '../../auth/entities/Role.entity.js';
+import { UserRole } from '../../auth/entities/UserRole.entity.js';
+import { ClerkClient } from '../../auth/providers/clerk-client.js';
 import {
   PostgresError,
   ResponseClient,
-} from '#/common/utils/ResponseClient.js';
+} from '../../common/utils/ResponseClient.js';
 import { UserBootstrapDto } from '../dtos/user.dto.js';
 import { User } from '../entities/User.entity.js';
 

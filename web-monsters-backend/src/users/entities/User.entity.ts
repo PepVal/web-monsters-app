@@ -11,9 +11,9 @@ import {
 import { UserAchievement } from '../../achievements/entities/UserAchievement.entity.js';
 import { Activity } from '../../activities/entities/Activity.entity.js';
 import { ActivityCompletion } from '../../activities/entities/ActivityCompletion.entity.js';
-import { UserRole } from '../../auth/entities/UserRole.entity.js';
 import { UserPet } from '../../pets/entities/UserPet.entity.js';
 import { QuestAssignment } from '../../quests/entities/QuestAssignment.entity.js';
+import { UserRole } from '../../auth/entities/UserRole.entity.js';
 
 @Entity('users')
 export class User {
