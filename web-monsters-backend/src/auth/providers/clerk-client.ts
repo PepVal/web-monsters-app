@@ -44,11 +44,9 @@ export class ClerkClient {
     return user;
   }
 
-  async getOrganizationInfo(orgId: string) {
-    const organization = await this.clerkClient.organizations.getOrganization({
-      organizationId: orgId,
+  async completeOnboarding(userId: string) {
+    await this.clerkClient.users.updateUserMetadata(userId, {
+      publicMetadata: { onboardingCompleted: true },
     });
-    if (!organization) return null;
-    return organization;
   }
 }

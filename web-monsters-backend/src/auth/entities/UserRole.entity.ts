@@ -8,7 +8,7 @@ import {
   type Relation,
 } from 'typeorm';
 
-import { User } from 'src/users/entities/User.entity.js';
+import { User } from '../../users/entities/User.entity.js';
 import { Role } from './Role.entity.js';
 
 @Entity('user_roles')
